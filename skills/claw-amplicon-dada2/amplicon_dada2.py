@@ -304,18 +304,18 @@ def render_report(summary: dict[str, Any], track: list[dict[str, Any]],
             c = crash.get(d)
             lines.append(f"| {d} | {r['n']} | {r['min']} | {r['median']} | {r['max']} | "
                          f"{c if c is not None else 'never'} |")
-        lines += ["", "See `figures/quality_profile_R1.png`, `figures/quality_profile_R2.png` "
-                  "and `tables/quality_by_position.tsv`.", ""]
+        lines += ["", ("See `figures/quality_profile_R1.png`, `figures/quality_profile_R2.png` "
+                       "and `tables/quality_by_position.tsv`."), ""]
 
     if summary["mode"] == "profile":
         lines += [
             "## Next step: choose where to truncate",
             "",
-            "Look at the quality profiles and pick `--trunc-len-f` / `--trunc-len-r`: "
-            "truncate each read where its quality crashes, but keep enough length that "
-            "the pairs still overlap (at least 20 bp plus the natural length variation "
-            "of your amplicon). Reads shorter than the truncation length are discarded, "
-            "so never truncate beyond the read length. Then re-run without `--profile-only`.",
+            ("Look at the quality profiles and pick `--trunc-len-f` / `--trunc-len-r`: "
+             "truncate each read where its quality crashes, but keep enough length that "
+             "the pairs still overlap (at least 20 bp plus the natural length variation "
+             "of your amplicon). Reads shorter than the truncation length are discarded, "
+             "so never truncate beyond the read length. Then re-run without `--profile-only`."),
             "",
             "The \"median Q < 25\" column is a pointer for your review, not a recommendation.",
             "",
@@ -346,10 +346,10 @@ def render_report(summary: dict[str, Any], track: list[dict[str, Any]],
     lines += [
         "## Summary", "",
         f"- Samples: **{summary['samples']}**",
-        f"- ASVs after chimera removal: **{summary['asvs']}** "
-        f"(of {summary['asvs_before_chimera_removal']} before)",
-        f"- Reads in: {summary['reads_in']:,}; in final ASV table: {summary['reads_final']:,} "
-        f"({summary['pct_final']}%)",
+        (f"- ASVs after chimera removal: **{summary['asvs']}** "
+         f"(of {summary['asvs_before_chimera_removal']} before)"),
+        (f"- Reads in: {summary['reads_in']:,}; in final ASV table: {summary['reads_final']:,} "
+         f"({summary['pct_final']}%)"),
         f"- Flagged samples: {', '.join(summary['flagged_samples']) or 'none'}",
         "",
         "## Read tracking", "",
@@ -366,13 +366,13 @@ def render_report(summary: dict[str, Any], track: list[dict[str, Any]],
     tax = summary.get("taxonomy")
     if tax:
         lines += ["## Taxonomy", "",
-                  f"Reference: `{tax['reference']}` (naive Bayesian classifier, "
-                  f"minBoot {params.get('min_boot', 50)}).", "",
+                  (f"Reference: `{tax['reference']}` (naive Bayesian classifier, "
+                   f"minBoot {params.get('min_boot', 50)})."), "",
                   "| Rank | ASVs assigned | Share |", "|---|---|---|"]
         for rank, n in tax["assigned"].items():
             lines.append(f"| {rank} | {n} | {_pct(n, summary['asvs'])} |")
-        lines += ["", "An unassigned rank means the bootstrap confidence was below minBoot, "
-                  "not that the organism is novel.", ""]
+        lines += ["", ("An unassigned rank means the bootstrap confidence was below minBoot, "
+                       "not that the organism is novel."), ""]
     else:
         lines += ["## Taxonomy", "", "Skipped (`--skip-taxonomy`).", ""]
 
