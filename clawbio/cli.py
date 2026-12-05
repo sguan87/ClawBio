@@ -344,6 +344,21 @@ SKILLS = {
         "allowed_extra_flags": set(),
         "accepts_genotypes": False,
     },
+    "amplicon-dada2": {
+        "script": SKILLS_DIR / "claw-amplicon-dada2" / "amplicon_dada2.py",
+        "demo_args": ["--demo"],
+        "description": "DADA2 denoising, chimera removal and taxonomy for primer-trimmed 16S/18S paired-end reads (ASV table, taxonomy, read tracking); needs R + dada2",
+        "extra_path_flags": {"--taxonomy-ref", "--species-ref"},
+        "allowed_extra_flags": {
+            "--trunc-len-f", "--trunc-len-r", "--amplicon-length", "--length-variation",
+            "--max-ee-f", "--max-ee-r", "--trunc-q", "--min-overlap", "--pool",
+            "--asv-length-min", "--asv-length-max", "--taxonomy-ref", "--species-ref",
+            "--min-boot", "--low-count-threshold", "--threads", "--seed",
+            "--profile-only", "--skip-taxonomy",
+        },
+        "allowed_extra_flags_without_values": {"--profile-only", "--skip-taxonomy"},
+        "accepts_genotypes": False,
+    },
     "seqtk-downsample": {
         "script": SKILLS_DIR / "seqtk-downsample" / "seqtk_downsample.py",
         "demo_args": ["--demo"],

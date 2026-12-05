@@ -400,6 +400,35 @@
       ]
     },
     {
+      "name": "claw-amplicon-dada2",
+      "slug": "claw-amplicon-dada2",
+      "license": "MIT",
+      "description": "DADA2 denoising and taxonomy for primer-trimmed paired-end 16S/18S amplicon reads: quality profiles, filtering, error learning, denoising, pair merging, chimera removal and naive Bayesian taxonomy, producing an ASV table, a taxonomy table and per-sample read tracking.",
+      "version": "0.1.0",
+      "trigger_keywords": [
+        "DADA2",
+        "DADA2 denoising",
+        "16S ASV table",
+        "amplicon sequence variants",
+        "denoise 16S reads",
+        "16S taxonomy assignment",
+        "assign taxonomy SILVA",
+        "chimera removal amplicon",
+        "18S ASV",
+        "microbiome ASV pipeline"
+      ],
+      "tags": [
+        "amplicon",
+        "16S",
+        "18S",
+        "DADA2",
+        "ASV",
+        "taxonomy",
+        "SILVA",
+        "microbiome"
+      ]
+    },
+    {
       "name": "claw-amplicon-qc",
       "slug": "claw-amplicon-qc",
       "license": "MIT",
