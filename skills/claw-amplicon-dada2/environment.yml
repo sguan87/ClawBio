@@ -1,0 +1,22 @@
+name: amplicon-dada2
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  # R and the DADA2 engine (amplicon_dada2.R). dada2 brings ShortRead,
+  # Biostrings and ggplot2, which the engine also calls.
+  # Pinned: the demo snapshot test records the R and dada2 versions, and a
+  # new dada2 release can move ASV counts. Bump both together and re-run
+  # `pytest skills/claw-amplicon-dada2/tests -m demo_snapshot --inline-snapshot=fix`.
+  - r-base=4.5.3
+  - bioconductor-dada2=1.38.0
+  - r-jsonlite
+  # The Python wrapper (amplicon_dada2.py) and its tests. clawbio.common's
+  # helpers used here are standard-library only; hypothesis, pytest and
+  # inline-snapshot run tests/test_amplicon_dada2.py from tests/run_test.sh.
+  - python>=3.12
+  - pyyaml             # clawbio/__init__ imports the CLI, which reads SKILL.md YAML
+  - opentelemetry-sdk  # `clawbio run` (the catalog demo command) records an audit span
+  - pytest
+  - hypothesis
+  - inline-snapshot

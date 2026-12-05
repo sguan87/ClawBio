@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "generated_by": "scripts/generate_catalog.py",
-  "skill_count": 111,
+  "skill_count": 112,
   "galaxy_tool_count": 8182,
   "skills": [
     {
@@ -708,6 +708,57 @@
         "cell-type-specific expression",
         "expression specificity",
         "marker gene specificity"
+      ],
+      "chaining_partners": [],
+      "license": "MIT",
+      "model_license": "",
+      "data_license": ""
+    },
+    {
+      "name": "claw-amplicon-dada2",
+      "cli_alias": "amplicon-dada2",
+      "description": "DADA2 denoising and taxonomy for primer-trimmed paired-end 16S/18S amplicon reads: quality profiles, filtering, error learning, denoising, pair merging, chimera removal and naive Bayesian taxonomy, producing an ASV table, a taxonomy table and per-sample read tracking.",
+      "version": "0.1.0",
+      "status": "planned",
+      "maturity_tier": "cli-registered",
+      "maturity_evidence": {
+        "has_skill_md": true,
+        "has_script": true,
+        "has_tests": true,
+        "has_demo": true,
+        "cli_registered": true,
+        "benchmark_validated": false
+      },
+      "has_script": true,
+      "has_tests": true,
+      "has_demo": true,
+      "demo_command": "python clawbio.py run amplicon-dada2 --demo",
+      "dependencies": [
+        "python>=3.12",
+        "dada2>=1.34",
+        "jsonlite"
+      ],
+      "tags": [
+        "amplicon",
+        "16S",
+        "18S",
+        "DADA2",
+        "ASV",
+        "taxonomy",
+        "SILVA",
+        "microbiome"
+      ],
+      "trigger_keywords": [
+        "DADA2",
+        "DADA2 denoising",
+        "16S ASV table",
+        "amplicon sequence variants",
+        "denoise 16S reads",
+        "16S taxonomy assignment",
+        "assign taxonomy SILVA",
+        "chimera removal amplicon",
+        "18S ASV",
+        "microbiome ASV pipeline"
       ],
       "chaining_partners": [],
       "license": "MIT",

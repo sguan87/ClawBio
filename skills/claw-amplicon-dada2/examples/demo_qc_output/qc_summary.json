@@ -1,0 +1,68 @@
+{
+  "skill": "claw-amplicon-qc",
+  "version": "0.2.2",
+  "timestamp_utc": "2026-12-05T09:05:05Z",
+  "runtime_secs": 1.8,
+  "inputs": {
+    "raw_folder": "skills/claw-amplicon-qc/tests/fixtures",
+    "output_folder": "demo_qc_output",
+    "fwd_primer": "GTGYCAGCMGCCGCGGTAA",
+    "rev_primer": "GGACTACNVGGGTWTCTAAT",
+    "min_length": 200
+  },
+  "preflight": {
+    "primer_orientation": {
+      "reads_sampled": 500,
+      "r1_starts_with_fwd": 494,
+      "r1_starts_with_rev": 0,
+      "pct_fwd": 98.8,
+      "pct_rev": 0,
+      "verdict": "consistent_forward"
+    }
+  },
+  "totals": {
+    "samples": 1,
+    "samples_flagged": 1,
+    "raw_reads_total": 1000,
+    "after_N_total": 994,
+    "after_cutadapt_total": 980
+  },
+  "samples": [
+    {
+      "sample": "demo",
+      "raw_reads": {
+        "R1": 500,
+        "R2": 500,
+        "pair": 1000
+      },
+      "reads_after_N_filter": {
+        "R1": 497,
+        "R2": 497,
+        "pair": 994
+      },
+      "reads_after_primer_trim": {
+        "R1": 490,
+        "R2": 490,
+        "pair": 980
+      },
+      "pct_retained": {
+        "R1": {
+          "N_filter": 99.4,
+          "cutadapt": 98.59,
+          "overall": 98
+        },
+        "R2": {
+          "N_filter": 99.4,
+          "cutadapt": 98.59,
+          "overall": 98
+        },
+        "pair": {
+          "N_filter": 99.4,
+          "cutadapt": 98.59,
+          "overall": 98
+        }
+      },
+      "flags": "low_read_count"
+    }
+  ]
+}

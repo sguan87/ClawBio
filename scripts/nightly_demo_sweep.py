@@ -39,6 +39,7 @@ SKIP_IN_CI = {
     "galaxy-bridge",      # queries live Galaxy API
     "nfcore-sarek-wrapper",  # needs Nextflow + Java + Docker/Singularity (heavy)
     "seqtk-downsample",   # needs the seqtk binary, which CI does not install
+    "claw-amplicon-dada2",  # needs R + Bioconductor dada2; CI runs it in the shell-harness job
     "gi-annotation",      # needs a Genomic Intelligence key (GI_API_KEY)
     "gi-chromatin",       # needs a Genomic Intelligence key (GI_API_KEY)
     "gi-enhancer",        # needs a Genomic Intelligence key (GI_API_KEY)
